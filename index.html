@@ -1,777 +1,698 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="hi">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-    <title>Image Size Converter</title>
-
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-    <style>
-
-        * {
-
-            box-sizing: border-box;
-
-            margin: 0;
-
-            padding: 0;
-
-        }
-
-
-
-        body {
-
-            font-family: 'Roboto', sans-serif;
-
-            background: #f0f2f5;
-
-            color: #333;
-
-            min-height: 100vh;
-
-            padding: 1rem;
-
-        }
-
-
-
-        .container {
-
-            background: white;
-
-            max-width: 600px;
-
-            margin: 0 auto;
-
-            padding: 2rem;
-
-            border-radius: 16px;
-
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-
-        }
-
-
-
-        h1 {
-
-            text-align: center;
-
-            color: #2d3436;
-
-            margin-bottom: 2rem;
-
-            font-size: 1.8rem;
-
-        }
-
-
-
-        .upload-section {
-
-            border: 2px dashed #b2bec3;
-
-            border-radius: 12px;
-
-            padding: 2rem;
-
-            text-align: center;
-
-            margin-bottom: 2rem;
-
-            position: relative;
-
-            transition: all 0.3s ease;
-
-        }
-
-
-
-        .upload-section:hover {
-
-            border-color: #6c5ce7;
-
-            background: #f8f9fa;
-
-        }
-
-
-
-        #imageInput {
-
-            opacity: 0;
-
-            position: absolute;
-
-            top: 0;
-
-            left: 0;
-
-            width: 100%;
-
-            height: 100%;
-
-            cursor: pointer;
-
-        }
-
-
-
-        .upload-label {
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            gap: 1rem;
-
-            color: #636e72;
-
-        }
-
-
-
-        .upload-icon {
-
-            font-size: 2.5rem;
-
-            color: #6c5ce7;
-
-        }
-
-
-
-        .dimension-controls {
-
-            display: grid;
-
-            gap: 1rem;
-
-            margin-bottom: 1.5rem;
-
-        }
-
-
-
-        .input-group {
-
-            position: relative;
-
-        }
-
-
-
-        .input-group label {
-
-            display: block;
-
-            margin-bottom: 0.5rem;
-
-            color: #2d3436;
-
-            font-weight: 500;
-
-        }
-
-
-
-        .input-group input {
-
-            width: 100%;
-
-            padding: 0.8rem;
-
-            border: 2px solid #dfe6e9;
-
-            border-radius: 8px;
-
-            font-size: 1rem;
-
-            transition: border-color 0.3s ease;
-
-        }
-
-
-
-        .input-group input:focus {
-
-            outline: none;
-
-            border-color: #6c5ce7;
-
-        }
-
-
-
-        .aspect-ratio-toggle {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 0.5rem;
-
-            margin-bottom: 1.5rem;
-
-        }
-
-
-
-        .switch {
-
-            position: relative;
-
-            display: inline-block;
-
-            width: 48px;
-
-            height: 24px;
-
-        }
-
-
-
-        .switch input {
-
-            opacity: 0;
-
-            width: 0;
-
-            height: 0;
-
-        }
-
-
-
-        .slider {
-
-            position: absolute;
-
-            cursor: pointer;
-
-            top: 0;
-
-            left: 0;
-
-            right: 0;
-
-            bottom: 0;
-
-            background-color: #dfe6e9;
-
-            transition: .4s;
-
-            border-radius: 34px;
-
-        }
-
-
-
-        .slider:before {
-
-            position: absolute;
-
-            content: "";
-
-            height: 20px;
-
-            width: 20px;
-
-            left: 2px;
-
-            bottom: 2px;
-
-            background-color: white;
-
-            transition: .4s;
-
-            border-radius: 50%;
-
-        }
-
-
-
-        input:checked + .slider {
-
-            background-color: #6c5ce7;
-
-        }
-
-
-
-        input:checked + .slider:before {
-
-            transform: translateX(24px);
-
-        }
-
-
-
-        button {
-
-            background: #6c5ce7;
-
-            color: white;
-
-            width: 100%;
-
-            padding: 1rem;
-
-            border: none;
-
-            border-radius: 8px;
-
-            font-size: 1.1rem;
-
-            font-weight: 500;
-
-            cursor: pointer;
-
-            transition: transform 0.2s ease, opacity 0.2s ease;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 0.5rem;
-
-        }
-
-
-
-        button:active {
-
-            transform: scale(0.98);
-
-            opacity: 0.9;
-
-        }
-
-
-
-        #preview {
-
-            width: 100%;
-
-            max-height: 300px;
-
-            object-fit: contain;
-
-            border-radius: 12px;
-
-            margin-top: 1.5rem;
-
-            display: none;
-
-        }
-
-
-
-        #downloadLink {
-
-            display: none;
-
-            margin-top: 1.5rem;
-
-            text-align: center;
-
-            background: #00b894;
-
-            color: white;
-
-            padding: 1rem;
-
-            border-radius: 8px;
-
-            text-decoration: none;
-
-            font-weight: 500;
-
-        }
-
-
-
-        .loading {
-
-            position: fixed;
-
-            top: 0;
-
-            left: 0;
-
-            right: 0;
-
-            bottom: 0;
-
-            background: rgba(255,255,255,0.9);
-
-            display: none;
-
-            align-items: center;
-
-            justify-content: center;
-
-            z-index: 1000;
-
-        }
-
-
-
-        .spinner {
-
-            width: 40px;
-
-            height: 40px;
-
-            border: 4px solid #f3f3f3;
-
-            border-top: 4px solid #6c5ce7;
-
-            border-radius: 50%;
-
-            animation: spin 1s linear infinite;
-
-        }
-
-
-
-        @keyframes spin {
-
-            0% { transform: rotate(0deg); }
-
-            100% { transform: rotate(360deg); }
-
-        }
-
-
-
-        @media (max-width: 480px) {
-
-            .container {
-
-                padding: 1rem;
-
-                border-radius: 12px;
-
-            }
-
-            
-
-            h1 {
-
-                font-size: 1.5rem;
-
-            }
-
-        }
-
-    </style>
-
+  <meta charset="UTF-8">
+  <title>Advanced BMI Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --secondary: #50e3c2;
+      --dark: #2c3e50;
+      --light: #f8f9fa;
+      --danger: #e74c3c;
+      --warning: #f39c12;
+      --success: #2ecc71;
+      --gray: #95a5a6;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; 
+      padding: 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #333;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    header { 
+      text-align: center; 
+      padding: 25px 20px; 
+      color: white; 
+      background: rgba(0,0,0,0.2);
+      position: relative;
+    }
+    
+    h1 { 
+      margin: 0; 
+      font-size: 28px; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    .header-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .container {
+      max-width: 700px; 
+      margin: 20px auto; 
+      background: white;
+      padding: 25px; 
+      border-radius: 15px; 
+      box-shadow: var(--shadow);
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f1f2f6;
+    }
+    
+    .tab { 
+      flex: 1;
+      padding: 12px; 
+      text-align: center;
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .tab.active { 
+      background: var(--primary); 
+      color: white; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label { 
+      display: block; 
+      margin-bottom: 8px; 
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    input, select, button {
+      width: 100%; 
+      padding: 12px; 
+      margin-bottom: 15px;
+      border-radius: 8px; 
+      border: 1px solid #ddd;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    }
+    
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .input-group input {
+      flex: 1;
+    }
+    
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin: 25px 0;
+    }
+    
+    button { 
+      cursor: pointer; 
+      font-weight: bold; 
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    #calculate-btn { 
+      background: var(--primary); 
+      color: white; 
+      flex: 2;
+    }
+    
+    #calculate-btn:hover { 
+      background: #357ab8; 
+    }
+    
+    #reset-btn { 
+      background: var(--gray); 
+      color: white; 
+      flex: 1;
+    }
+    
+    #reset-btn:hover { 
+      background: #7f8c8d; 
+    }
+    
+    #lang-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.9);
+      color: var(--primary);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    #lang-toggle:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+    
+    .result-section { 
+      margin-top: 20px; 
+      padding: 15px;
+      border-radius: 10px;
+      background: #f8f9fa;
+    }
+    
+    .result-section h3 {
+      margin-top: 0;
+      color: var(--dark);
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+    
+    .result-value {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: var(--primary);
+    }
+    
+    .bmi-category {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+    
+    .underweight { background: var(--warning); color: white; }
+    .normal { background: var(--success); color: white; }
+    .overweight { background: var(--warning); color: white; }
+    .obese { background: var(--danger); color: white; }
+    
+    .disclaimer { 
+      margin-top: 25px; 
+      font-size: 13px; 
+      color: var(--gray); 
+      text-align: center;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .progress-container {
+      margin: 15px 0;
+    }
+    
+    .progress-bar {
+      height: 10px;
+      background: #ecf0f1;
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 5px;
+      transition: width 0.5s ease;
+    }
+    
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-top: 5px;
+      color: var(--gray);
+    }
+    
+    .bmi-scale {
+      display: flex;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    
+    .bmi-scale-item {
+      flex: 1;
+      text-align: center;
+      padding: 5px;
+    }
+    
+    .health-status {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+    
+    .status-underweight {
+      background-color: rgba(243, 156, 18, 0.2);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+    }
+    
+    .status-normal {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: var(--success);
+      border: 2px solid var(--success);
+    }
+    
+    .status-overweight {
+      background-color: rgba(243, 156, 18, 0.2);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+    }
+    
+    .status-obese {
+      background-color: rgba(231, 76, 60, 0.2);
+      color: var(--danger);
+      border: 2px solid var(--danger);
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 20px 15px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .buttons {
+        flex-direction: column;
+      }
+      
+      #lang-toggle {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 10px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="header-content">
+      <h1><i class="fa-solid fa-calculator"></i> <span id="title-text">Advanced BMI Calculator</span></h1>
+      <p id="subtitle-text">Calculate your Body Mass Index (BMI), BMR and Calories</p>
+      <button id="lang-toggle">🌐 हिंदी</button>
+    </div>
+  </header>
 
-    <div class="container">
+  <div class="container">
+    <div class="tabs">
+      <span class="tab active" id="metric-tab">Metric (kg/cm)</span>
+      <span class="tab" id="imperial-tab">Imperial (lbs/ft/in)</span>
+    </div>
 
-        <h1>📱 Image Resizer</h1>
+    <!-- Metric form -->
+    <div id="metric-form">
+      <div class="form-group">
+        <label for="weight-metric"><i class="fa-solid fa-weight-scale"></i> <span class="label-text" data-key="weightKg">Weight (kg):</span></label>
+        <input type="number" id="weight-metric" min="0" step="0.1" placeholder="e.g. 65">
+      </div>
+      <div class="form-group">
+        <label for="height-metric"><i class="fa-solid fa-ruler-vertical"></i> <span class="label-text" data-key="heightCm">Height (cm):</span></label>
+        <input type="number" id="height-metric" min="0" step="0.1" placeholder="e.g. 170">
+      </div>
+    </div>
 
+    <!-- Imperial form -->
+    <div id="imperial-form" style="display:none;">
+      <div class="form-group">
+        <label for="weight-imperial"><i class="fa-solid fa-weight-scale"></i> <span class="label-text" data-key="weightLb">Weight (lbs):</span></label>
+        <input type="number" id="weight-imperial" min="0" step="0.1" placeholder="e.g. 150">
+      </div>
+      <div class="form-group">
+        <label for="height-ft"><i class="fa-solid fa-ruler-combined"></i> <span class="label-text" data-key="heightFt">Height:</span></label>
+        <div class="input-group">
+          <input type="number" id="height-ft" min="0" placeholder="Feet">
+          <input type="number" id="height-in" min="0" max="11" placeholder="Inches">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="age"><i class="fa-solid fa-cake-candles"></i> <span class="label-text" data-key="age">Age (years):</span></label>
+      <input type="number" id="age" min="1" max="120" placeholder="e.g. 30">
+    </div>
+
+    <div class="form-group">
+      <label for="gender"><i class="fa-solid fa-venus-mars"></i> <span class="label-text" data-key="gender">Gender:</span></label>
+      <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="activity-level"><i class="fa-solid fa-person-running"></i> <span class="label-text" data-key="activity">Daily Activity Level:</span></label>
+      <select id="activity-level">
+        <option value="sedentary">Sedentary</option>
+        <option value="light">Lightly Active</option>
+        <option value="moderate">Moderately Active</option>
+        <option value="active">Very Active</option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button id="calculate-btn"><i class="fa-solid fa-calculator"></i> <span class="btn-text" data-key="calc">Calculate</span></button>
+      <button id="reset-btn"><i class="fa-solid fa-rotate-right"></i> <span class="btn-text" data-key="reset">Reset</span></button>
+    </div>
+
+    <div id="result">
+      <h2><i class="fa-solid fa-chart-line"></i> <span class="result-title" data-key="result">Your Result</span></h2>
+      
+      <div class="result-section">
+        <h3><i class="fa-solid fa-weight-scale"></i> <span class="result-subtitle" data-key="bmi">Body Mass Index (BMI)</span></h3>
+        <div class="result-value" id="bmi-value">--</div>
+        <div id="bmi-category"></div>
         
-
-        <div class="upload-section">
-
-            <input type="file" id="imageInput" accept="image/*">
-
-            <label for="imageInput" class="upload-label">
-
-                <i class="fas fa-cloud-upload-alt upload-icon"></i>
-
-                <span>Tap to upload image</span>
-
-            </label>
-
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="bmi-progress" style="width: 0%"></div>
+          </div>
+          <div class="progress-labels">
+            <span class="label-underweight" data-key="underweight">Underweight</span>
+            <span class="label-normal" data-key="normal">Normal</span>
+            <span class="label-overweight" data-key="overweight">Overweight</span>
+            <span class="label-obese" data-key="obese">Obese</span>
+          </div>
         </div>
-
-
-
-        <div class="dimension-controls">
-
-            <div class="input-group">
-
-                <label>Width (px)</label>
-
-                <input type="number" id="width" min="1">
-
-            </div>
-
-            
-
-            <div class="input-group">
-
-                <label>Height (px)</label>
-
-                <input type="number" id="height" min="1">
-
-            </div>
-
+        
+        <div class="bmi-scale">
+          <div class="bmi-scale-item" style="color: var(--warning);">Below 18.5</div>
+          <div class="bmi-scale-item" style="color: var(--success);">18.5 - 24.9</div>
+          <div class="bmi-scale-item" style="color: var(--warning);">25 - 29.9</div>
+          <div class="bmi-scale-item" style="color: var(--danger);">30 or above</div>
         </div>
-
-
-
-        <div class="aspect-ratio-toggle">
-
-            <span>Lock Aspect Ratio:</span>
-
-            <label class="switch">
-
-                <input type="checkbox" id="lockAspect" checked>
-
-                <span class="slider"></span>
-
-            </label>
-
-        </div>
-
-
-
-        <button onclick="convertImage()">
-
-            <i class="fas fa-file-export"></i>
-
-            Convert Image
-
-        </button>
-
-
-
-        <img id="preview" alt="Preview">
-
-        <a id="downloadLink" download="resized-image.jpg">
-
-            <i class="fas fa-download"></i>
-
-            Download Image
-
-        </a>
-
+      </div>
+      
+      <div id="health-status" class="health-status" style="display: none;">
+        <!-- Health status will be displayed here -->
+      </div>
+      
+      <div class="result-section">
+        <h3><i class="fa-solid fa-bullseye"></i> <span class="result-subtitle" data-key="idealWeight">Estimated Ideal Weight</span></h3>
+        <div class="result-value" id="ideal-weight">--</div>
+      </div>
+      
+      <div class="result-section">
+        <h3><i class="fa-solid fa-fire"></i> <span class="result-subtitle" data-key="bmr">Basal Metabolic Rate (BMR)</span></h3>
+        <div class="result-value" id="bmr-value">--</div>
+        <p class="bmr-desc" data-key="bmrDesc">Calories burned by your body at rest</p>
+      </div>
+      
+      <div class="result-section">
+        <h3><i class="fa-solid fa-utensils"></i> <span class="result-subtitle" data-key="calories">Estimated Daily Calorie Needs</span></h3>
+        <div class="result-value" id="calorie-need">--</div>
+        <p class="calories-desc" data-key="caloriesDesc">Based on your activity level</p>
+      </div>
     </div>
 
+    <p class="disclaimer"><i class="fa-solid fa-circle-info"></i> <span class="disclaimer-text" data-key="disclaimer">Note: This calculator is for informational purposes only and is not a substitute for professional medical advice.</span></p>
+  </div>
 
+  <script>
+    const translations = {
+      hi: {
+        title: "उन्नत BMI कैलकुलेटर",
+        subtitle: "अपना बॉडी मास इंडेक्स (BMI), BMR और कैलोरी जानें",
+        metric: "मेट्रिक (किग्रा/सेमी)",
+        imperial: "इम्पीरियल (पाउंड/फीट/इंच)",
+        weightKg: "वजन (किलोग्राम):",
+        heightCm: "ऊंचाई (सेंटीमीटर):",
+        weightLb: "वजन (पाउंड):",
+        heightFt: "ऊंचाई (फुट):",
+        heightIn: "इंच:",
+        age: "उम्र (वर्ष):",
+        gender: "लिंग:",
+        male: "पुरुष",
+        female: "महिला",
+        activity: "दैनिक गतिविधि स्तर:",
+        activityOptions: ["बैठे-बैठे जीवनशैली","हल्का सक्रिय","मध्यम सक्रिय","बहुत सक्रिय"],
+        calc: "गणना करें",
+        reset: "रीसेट",
+        result: "आपका परिणाम",
+        bmi: "बॉडी मास इंडेक्स (BMI)",
+        idealWeight: "अनुमानित आदर्श वजन",
+        bmr: "बेसल मेटाबोलिक रेट (BMR)",
+        calories: "अनुमानित दैनिक कैलोरी आवश्यकता",
+        disclaimer: "नोट: यह कैलकुलेटर केवल सूचनात्मक उद्देश्यों के लिए है और पेशेवर चिकित्सा सलाह का विकल्प नहीं है।",
+        bmrDesc: "आराम करने पर आपके शरीर द्वारा जलाई गई कैलोरी",
+        caloriesDesc: "आपकी गतिविधि स्तर के आधार पर",
+        underweight: "कम वजन",
+        normal: "सामान्य वजन",
+        overweight: "अधिक वजन",
+        obese: "मोटापा",
+        statusUnderweight: "आपका वजन सामान्य से कम है। स्वस्थ वजन प्राप्त करने के लिए पोषक तत्वों से भरपूर आहार लें।",
+        statusNormal: "आपका वजन स्वस्थ सीमा में है। इसे बनाए रखने के लिए संतुलित आहार और नियमित व्यायाम जारी रखें।",
+        statusOverweight: "आपका वजन सामान्य से अधिक है। वजन कम करने के लिए आहार और व्यायाम पर ध्यान दें।",
+        statusObese: "आप मोटापे की श्रेणी में आते हैं। स्वास्थ्य जोखिमों से बचने के लिए वजन कम करने पर विचार करें।"
+      },
+      en: {
+        title: "Advanced BMI Calculator",
+        subtitle: "Calculate your Body Mass Index (BMI), BMR and Calories",
+        metric: "Metric (kg/cm)",
+        imperial: "Imperial (lbs/ft/in)",
+        weightKg: "Weight (kg):",
+        heightCm: "Height (cm):",
+        weightLb: "Weight (lbs):",
+        heightFt: "Height (ft):",
+        heightIn: "Inches:",
+        age: "Age (years):",
+        gender: "Gender:",
+        male: "Male",
+        female: "Female",
+        activity: "Daily Activity Level:",
+        activityOptions: ["Sedentary","Lightly Active","Moderately Active","Very Active"],
+        calc: "Calculate",
+        reset: "Reset",
+        result: "Your Result",
+        bmi: "Body Mass Index (BMI)",
+        idealWeight: "Estimated Ideal Weight",
+        bmr: "Basal Metabolic Rate (BMR)",
+        calories: "Estimated Daily Calorie Needs",
+        disclaimer: "Note: This calculator is for informational purposes only and is not a substitute for professional medical advice.",
+        bmrDesc: "Calories burned by your body at rest",
+        caloriesDesc: "Based on your activity level",
+        underweight: "Underweight",
+        normal: "Normal weight",
+        overweight: "Overweight",
+        obese: "Obese",
+        statusUnderweight: "Your weight is below normal. Consider a nutrient-rich diet to reach a healthy weight.",
+        statusNormal: "Your weight is within the healthy range. Maintain it with a balanced diet and regular exercise.",
+        statusOverweight: "Your weight is above normal. Focus on diet and exercise to reduce weight.",
+        statusObese: "You fall in the obese category. Consider weight reduction to avoid health risks."
+      }
+    };
 
-    <div class="loading">
+    let currentLang = "en"; 
 
-        <div class="spinner"></div>
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      currentLang = currentLang === "hi" ? "en" : "hi";
+      updateLanguage();
+    });
 
-    </div>
-
-
-
-    <script>
-
-        const imageInput = document.getElementById('imageInput');
-
-        const widthInput = document.getElementById('width');
-
-        const heightInput = document.getElementById('height');
-
-        const lockAspect = document.getElementById('lockAspect');
-
-        const preview = document.getElementById('preview');
-
-        const downloadLink = document.getElementById('downloadLink');
-
-        const loading = document.querySelector('.loading');
-
-
-
-        let originalWidth, originalHeight, aspectRatio;
-
-
-
-        imageInput.addEventListener('change', function(e) {
-
-            const file = e.target.files[0];
-
-            if (file) {
-
-                const reader = new FileReader();
-
-                reader.onload = function(e) {
-
-                    preview.style.display = 'block';
-
-                    preview.src = e.target.result;
-
-                    
-
-                    const img = new Image();
-
-                    img.onload = function() {
-
-                        originalWidth = img.width;
-
-                        originalHeight = img.height;
-
-                        aspectRatio = originalWidth / originalHeight;
-
-                        
-
-                        widthInput.value = originalWidth;
-
-                        heightInput.value = originalHeight;
-
-                    };
-
-                    img.src = e.target.result;
-
-                };
-
-                reader.readAsDataURL(file);
-
-            }
-
-        });
-
-
-
-        // Maintain aspect ratio logic
-
-        widthInput.addEventListener('input', updateHeight);
-
-        heightInput.addEventListener('input', updateWidth);
-
-
-
-        function updateHeight() {
-
-            if (lockAspect.checked && aspectRatio) {
-
-                heightInput.value = Math.round(widthInput.value / aspectRatio);
-
-            }
-
+    function updateLanguage() {
+      const t = translations[currentLang];
+      
+      // Update all elements with data-key attributes
+      document.querySelectorAll('[data-key]').forEach(element => {
+        const key = element.getAttribute('data-key');
+        if (t[key]) {
+          element.textContent = t[key];
         }
-
-
-
-        function updateWidth() {
-
-            if (lockAspect.checked && aspectRatio) {
-
-                widthInput.value = Math.round(heightInput.value * aspectRatio);
-
-            }
-
+      });
+      
+      // Update gender options
+      document.querySelectorAll("#gender option").forEach((option, index) => {
+        if (index === 0) option.textContent = t.male;
+        if (index === 1) option.textContent = t.female;
+      });
+      
+      // Update activity options
+      document.querySelectorAll("#activity-level option").forEach((option, index) => {
+        option.textContent = t.activityOptions[index];
+      });
+      
+      // Update inches placeholder
+      document.querySelector("#height-in").placeholder = t.heightIn;
+      
+      // Update language toggle button
+      document.getElementById("lang-toggle").textContent = currentLang === "hi" ? "🌐 English" : "🌐 हिंदी";
+      
+      // Update health status if it exists
+      const healthStatus = document.getElementById("health-status");
+      if (healthStatus.style.display !== "none") {
+        const category = healthStatus.className.split(" ")[1];
+        if (category === "status-underweight") {
+          healthStatus.textContent = t.statusUnderweight;
+        } else if (category === "status-normal") {
+          healthStatus.textContent = t.statusNormal;
+        } else if (category === "status-overweight") {
+          healthStatus.textContent = t.statusOverweight;
+        } else if (category === "status-obese") {
+          healthStatus.textContent = t.statusObese;
         }
+      }
+    }
 
+    // Tabs
+    document.getElementById("metric-tab").addEventListener("click",()=>{
+      document.getElementById("metric-form").style.display="block";
+      document.getElementById("imperial-form").style.display="none";
+      document.getElementById("metric-tab").classList.add("active");
+      document.getElementById("imperial-tab").classList.remove("active");
+    });
+    document.getElementById("imperial-tab").addEventListener("click",()=>{
+      document.getElementById("metric-form").style.display="none";
+      document.getElementById("imperial-form").style.display="block";
+      document.getElementById("imperial-tab").classList.add("active");
+      document.getElementById("metric-tab").classList.remove("active");
+    });
 
-
-        async function convertImage() {
-
-            const width = parseInt(widthInput.value);
-
-            const height = parseInt(heightInput.value);
-
-            
-
-            if (!width || !height) {
-
-                showError('Please enter valid dimensions');
-
-                return;
-
-            }
-
-
-
-            if (!preview.src) {
-
-                showError('Please upload an image first');
-
-                return;
-
-            }
-
-
-
-            loading.style.display = 'flex';
-
-            
-
-            setTimeout(() => { // Simulate processing time
-
-                const canvas = document.createElement('canvas');
-
-                const ctx = canvas.getContext('2d');
-
-                
-
-                canvas.width = width;
-
-                canvas.height = height;
-
-
-
-                ctx.drawImage(preview, 0, 0, width, height);
-
-
-
-                canvas.toBlob(blob => {
-
-                    const url = URL.createObjectURL(blob);
-
-                    downloadLink.href = url;
-
-                    downloadLink.style.display = 'block';
-
-                    loading.style.display = 'none';
-
-                    window.scrollTo(0, document.body.scrollHeight);
-
-                }, 'image/jpeg', 0.9);
-
-            }, 500);
-
+    // Calculate BMI + BMR
+    document.getElementById("calculate-btn").addEventListener("click",()=>{
+      let weight, heightCm;
+      if(document.getElementById("metric-form").style.display!=="none"){
+        weight = parseFloat(document.getElementById("weight-metric").value);
+        heightCm = parseFloat(document.getElementById("height-metric").value);
+      } else {
+        let wLbs = parseFloat(document.getElementById("weight-imperial").value);
+        let ft = parseFloat(document.getElementById("height-ft").value);
+        let inch = parseFloat(document.getElementById("height-in").value);
+        if(isNaN(wLbs)||isNaN(ft)||isNaN(inch)) {
+          alert(currentLang === "hi" ? "कृपया सभी फ़ील्ड भरें" : "Please fill all fields");
+          return;
         }
+        weight = wLbs*0.453592;
+        heightCm = (ft*12+inch)*2.54;
+      }
+      const age = parseInt(document.getElementById("age").value);
+      const gender = document.getElementById("gender").value;
+      const activity = document.getElementById("activity-level").value;
 
+      if(isNaN(weight)||isNaN(heightCm)||isNaN(age)) {
+        alert(currentLang === "hi" ? "कृपया सभी फ़ील्ड भरें" : "Please fill all fields");
+        return;
+      }
 
+      const heightM = heightCm/100;
+      const bmi = weight/(heightM*heightM);
 
-        function showError(message) {
+      const minIdeal = 18.5*heightM*heightM;
+      const maxIdeal = 24.9*heightM*heightM;
 
-            const error = document.createElement('div');
+      let bmr;
+      if(gender==="male") bmr = 10*weight+6.25*heightCm-5*age+5;
+      else bmr = 10*weight+6.25*heightCm-5*age-161;
 
-            error.className = 'error-toast';
+      let multiplier = 1.2;
+      if(activity==="light") multiplier=1.375;
+      else if(activity==="moderate") multiplier=1.55;
+      else if(activity==="active") multiplier=1.725;
+      const calories = bmr*multiplier;
 
-            error.textContent = message;
+      // Update results
+      document.getElementById("bmi-value").textContent = bmi.toFixed(1);
+      document.getElementById("ideal-weight").textContent = `${minIdeal.toFixed(1)} - ${maxIdeal.toFixed(1)} kg`;
+      document.getElementById("bmr-value").textContent = `${bmr.toFixed(0)} kcal/day`;
+      document.getElementById("calorie-need").textContent = `${calories.toFixed(0)} kcal/day`;
+      
+      // Update BMI category and progress bar
+      updateBMICategory(bmi);
+    });
 
-            document.body.appendChild(error);
+    function updateBMICategory(bmi) {
+      const bmiCategory = document.getElementById("bmi-category");
+      const progressBar = document.getElementById("bmi-progress");
+      const healthStatus = document.getElementById("health-status");
+      
+      let category, categoryClass, progressWidth, statusText, statusClass;
+      
+      if (bmi < 18.5) {
+        category = currentLang === "hi" ? "कम वजन" : "Underweight";
+        categoryClass = "underweight";
+        progressWidth = (bmi / 18.5) * 25;
+        statusClass = "status-underweight";
+        statusText = translations[currentLang].statusUnderweight;
+      } else if (bmi < 25) {
+        category = currentLang === "hi" ? "सामान्य वजन" : "Normal weight";
+        categoryClass = "normal";
+        progressWidth = 25 + ((bmi - 18.5) / (25 - 18.5)) * 25;
+        statusClass = "status-normal";
+        statusText = translations[currentLang].statusNormal;
+      } else if (bmi < 30) {
+        category = currentLang === "hi" ? "अधिक वजन" : "Overweight";
+        categoryClass = "overweight";
+        progressWidth = 50 + ((bmi - 25) / (30 - 25)) * 25;
+        statusClass = "status-overweight";
+        statusText = translations[currentLang].statusOverweight;
+      } else {
+        category = currentLang === "hi" ? "मोटापा" : "Obese";
+        categoryClass = "obese";
+        progressWidth = 75 + Math.min(((bmi - 30) / 20) * 25, 25);
+        statusClass = "status-obese";
+        statusText = translations[currentLang].statusObese;
+      }
+      
+      bmiCategory.textContent = category;
+      bmiCategory.className = `bmi-category ${categoryClass}`;
+      progressBar.style.width = `${Math.min(progressWidth, 100)}%`;
+      
+      // Update health status
+      healthStatus.textContent = statusText;
+      healthStatus.className = `health-status ${statusClass}`;
+      healthStatus.style.display = "block";
+    }
 
-            
+    document.getElementById("reset-btn").addEventListener("click",()=>{
+      document.querySelectorAll("input").forEach(i=>i.value="");
+      document.getElementById("bmi-value").textContent="--";
+      document.getElementById("ideal-weight").textContent="--";
+      document.getElementById("bmr-value").textContent="--";
+      document.getElementById("calorie-need").textContent="--";
+      document.getElementById("bmi-category").textContent = "";
+      document.getElementById("bmi-category").className = "bmi-category";
+      document.getElementById("bmi-progress").style.width = "0%";
+      document.getElementById("health-status").style.display = "none";
+    });
 
-            setTimeout(() => {
-
-                error.remove();
-
-            }, 3000);
-
-        }
-
-    </script>
-
+    // Initialize language
+    updateLanguage();
+  </script>
 </body>
-
 </html>
-
-Share
