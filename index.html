@@ -10,23 +10,38 @@
     :root {
       --primary: #4a90e2;
       --secondary: #50e3c2;
-      --dark: #2c3e50;
-      --light: #f8f9fa;
+      --text-primary: #2c3e50;
+      --text-secondary: #34495e;
+      --bg-primary: white;
+      --bg-secondary: #f8f9fa;
+      --border-color: #ddd;
       --danger: #e74c3c;
       --warning: #f39c12;
       --success: #2ecc71;
       --gray: #95a5a6;
       --shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
+
+    body.dark-theme {
+      --primary: #5da9e2;
+      --secondary: #50e3c2;
+      --text-primary: #ecf0f1;
+      --text-secondary: #bdc3c7;
+      --bg-primary: #2c3e50;
+      --bg-secondary: #34495e;
+      --border-color: #4b5f71;
+      --shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
     
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0; 
+      margin: 0;
       padding: 0;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #333;
+      color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
     }
     
     header { 
@@ -49,12 +64,13 @@
     }
     
     .container {
-      max-width: 700px; 
-      margin: 20px auto; 
-      background: white;
-      padding: 25px; 
-      border-radius: 15px; 
+      max-width: 700px;
+      margin: 20px auto;
+      background: var(--bg-primary);
+      padding: 25px;
+      border-radius: 15px;
       box-shadow: var(--shadow);
+      transition: background 0.3s;
     }
     
     .tabs {
@@ -62,7 +78,7 @@
       margin-bottom: 20px;
       border-radius: 10px;
       overflow: hidden;
-      background: #f1f2f6;
+      background: var(--bg-secondary);
     }
     
     .tab { 
@@ -84,22 +100,24 @@
       margin-bottom: 20px;
     }
     
-    label { 
-      display: block; 
-      margin-bottom: 8px; 
+    label {
+      display: block;
+      margin-bottom: 8px;
       font-weight: 600;
-      color: var(--dark);
+      color: var(--text-primary);
     }
     
     input, select, button {
-      width: 100%; 
-      padding: 12px; 
+      width: 100%;
+      padding: 12px;
       margin-bottom: 15px;
-      border-radius: 8px; 
-      border: 1px solid #ddd;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
       font-size: 16px;
       transition: all 0.3s ease;
       box-sizing: border-box;
+      background: var(--bg-primary);
+      color: var(--text-primary);
     }
     
     input:focus, select:focus {
@@ -165,7 +183,7 @@
     #lang-toggle {
       position: absolute;
       top: 20px;
-      right: 20px;
+      right: 70px;
       padding: 8px 16px;
       border: none;
       border-radius: 6px;
@@ -175,23 +193,28 @@
       font-weight: 600;
       transition: all 0.3s ease;
     }
+
+    body.dark-theme #lang-toggle {
+      background: rgba(0,0,0,0.3);
+      color: var(--secondary);
+    }
     
     #lang-toggle:hover {
       background: white;
       transform: translateY(-2px);
     }
     
-    .result-section { 
-      margin-top: 20px; 
+    .result-section {
+      margin-top: 20px;
       padding: 15px;
       border-radius: 10px;
-      background: #f8f9fa;
+      background: var(--bg-secondary);
     }
     
     .result-section h3 {
       margin-top: 0;
-      color: var(--dark);
-      border-bottom: 1px solid #eee;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
       padding-bottom: 10px;
     }
     
@@ -216,13 +239,13 @@
     .overweight { background: var(--warning); color: white; }
     .obese { background: var(--danger); color: white; }
     
-    .disclaimer { 
-      margin-top: 25px; 
-      font-size: 13px; 
-      color: var(--gray); 
+    .disclaimer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: var(--text-secondary);
       text-align: center;
       padding: 15px;
-      background: #f8f9fa;
+      background: var(--bg-secondary);
       border-radius: 8px;
     }
     
@@ -319,6 +342,63 @@
         right: auto;
         margin-top: 10px;
       }
+
+      #theme-switcher {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+
+      #theme-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        margin: 0;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255,255,255,0.9);
+        color: var(--primary);
+        cursor: pointer;
+        font-size: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      body.dark-theme #theme-btn {
+        background: rgba(0,0,0,0.3);
+        color: var(--secondary);
+      }
+
+      #theme-options {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        z-index: 10;
+      }
+
+      #theme-options a {
+        display: block;
+        padding: 10px 20px;
+        color: var(--text-primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      #theme-options a:hover {
+        background: var(--bg-secondary);
+      }
+
+      .hidden {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -328,6 +408,14 @@
       <h1><i class="fa-solid fa-calculator"></i> <span id="title-text">Advanced BMI Calculator</span></h1>
       <p id="subtitle-text">Calculate your Body Mass Index (BMI), BMR and Calories</p>
       <button id="lang-toggle">🌐 हिंदी</button>
+      <div id="theme-switcher">
+        <button id="theme-btn"><i class="fa-solid fa-sun"></i></button>
+        <div id="theme-options" class="hidden">
+          <a href="#" data-theme="light"><i class="fa-solid fa-sun"></i> Light</a>
+          <a href="#" data-theme="dark"><i class="fa-solid fa-moon"></i> Dark</a>
+          <a href="#" data-theme="system"><i class="fa-solid fa-desktop"></i> System</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -693,6 +781,60 @@
 
     // Initialize language
     updateLanguage();
+
+    // Theme switcher
+    const themeBtn = document.getElementById("theme-btn");
+    const themeOptions = document.getElementById("theme-options");
+
+    themeBtn.addEventListener("click", () => {
+      themeOptions.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!themeBtn.contains(e.target) && !themeOptions.contains(e.target)) {
+        themeOptions.classList.add("hidden");
+      }
+    });
+
+    const setTheme = (theme) => {
+      const themeIcon = themeBtn.querySelector("i");
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        themeIcon.className = "fa-solid fa-moon";
+      } else {
+        document.body.classList.remove("dark-theme");
+        themeIcon.className = "fa-solid fa-sun";
+      }
+    };
+
+    const applyTheme = (theme) => {
+      if (theme === "system") {
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setTheme(prefersDark ? "dark" : "light");
+      } else {
+        setTheme(theme);
+      }
+    };
+
+    themeOptions.addEventListener("click", (e) => {
+      e.preventDefault();
+      const selectedTheme = e.target.closest("a").dataset.theme;
+      localStorage.setItem("theme", selectedTheme);
+      applyTheme(selectedTheme);
+      themeOptions.classList.add("hidden");
+    });
+
+    // On page load
+    const savedTheme = localStorage.getItem("theme") || "system";
+    applyTheme(savedTheme);
+
+    // Listen for system theme changes
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      const currentTheme = localStorage.getItem("theme");
+      if (currentTheme === "system") {
+        applyTheme("system");
+      }
+    });
   </script>
 </body>
 </html>
